@@ -6,9 +6,11 @@ disable-model-invocation: true
 
 Zet een product op. Werk stap voor stap en gebruik voor elke keuze `AskUserQuestion` met vaste opties.
 
-1. **Controleer of er al een init is.** Bestaat `.ceda-os.json` in de huidige map, lees het, meld het type en stop. Overschrijf niets.
+1. **Controleer of er al een init is.** Bestaat `.ceda-os.json` in de huidige map, lees het, meld het niveau en het type en stop. Overschrijf niets.
 2. **Controleer de gereedschappen.** Draai `git --version`, `node --version`, `pnpm --version` en `gh --version`. Ontbreekt er één, verwijs naar `/ceda-os:setup` en stop. Draai ook `gh auth status`: is `gh` niet ingelogd, meld dan dat stap 11 (repo aanmaken) zal falen en verwijs naar `gh auth login`, dat de gebruiker zelf doet. Stop daar niet.
-3. **Vraag het type.** Opties: Library, App, Developer Tool. Is het niet App, meld dat dit type nog niet beschikbaar is en stop.
+3. **Vraag het niveau en het type.** CEDA-werk hangt op vier niveaus: repository, project, samenwerking en CEDA.
+   - Vraag eerst het niveau. Opties: Repository (één library, app of developer tool), Project (meerdere repo's, één doel), Samenwerking (met externe partners), CEDA (heel CEDA). Is het niet Repository, meld dat init alleen een repository opzet, verwijs voor de team-skills van een bestaande repo naar `/ceda-os:team-skills` en stop.
+   - Vraag dan het type. Opties: Library, App, Developer Tool. Is het niet App, meld dat dit type nog niet beschikbaar is en stop.
 4. **Vraag Greenfield of Brownfield.** Is de huidige map leeg of geen git-repo, zet Greenfield als eerste optie met "(Recommended)". Anders Brownfield. Is het Brownfield, meld dat dit nog niet beschikbaar is en stop.
 5. **Vraag de projectnaam** in gewone tekst (kebab-case). De nieuwe map komt in de huidige map. Bestaat die al, stop.
 6. **Draai de generator** in de huidige map, met precies deze vlaggen. Alle keuzes zijn vast, dus er mag geen vraag opduiken. Toont hij toch een vraag, stop dan en meld wat er stond.
@@ -42,6 +44,15 @@ Zet een product op. Werk stap voor stap en gebruik voor elke keuze `AskUserQuest
    ```
 
    De CLI waarschuwt dat skills met volledige agent-rechten draaien. Meld dat aan de gebruiker en noem de twee namen.
+
+   Zet daarna de CEDA-team-skills voor een app aan, ook in de nieuwe map en met project-scope. Dat schrijft de marketplace en de plugin in `.claude/settings.json`, zodat collega's dezelfde skills krijgen. De plugin `app` bevat alleen wat een app-repo nodig heeft (issues en PR's, stijl, CI, Docker, SRAM-login en meer); welke dat zijn staat in https://github.com/cedanl/ceda-skills.
+
+   ```bash
+   claude plugin marketplace add cedanl/ceda-skills --scope project
+   claude plugin install app@ceda-skills --scope project
+   ```
+
+   Meld per commando of het slaagde, met de fout als het niet slaagde. Thema's zoals `cedapress` of `sdp` voegt de gebruiker later toe met `/ceda-os:team-skills`.
 10. **Maak Biome groen en controleer.** De generator schrijft code die Biome niet goedkeurt. Los dat eenmalig op in de nieuwe map:
    - Voeg `"!packages/ui/src/components"` en `"!**/env.ts"` toe aan `files.includes` in `biome.json`. De shadcn-code is niet van ons en `env.ts` wordt bij elke `pnpm dev` door varlock opnieuw gegenereerd.
    - Draai `pnpm biome check --write --unsafe`. Dat formatteert alles en fixt de ongebruikte variabele in `apps/web/src/routes/__root.tsx`. Gebruik `--unsafe` alleen hier, op verse generator-code.

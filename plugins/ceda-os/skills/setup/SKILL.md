@@ -10,6 +10,7 @@ Controleer welke gereedschappen er zijn. Installeer niets en wijzig niets.
 1. Draai per gereedschap de versiecommando's: `git --version`, `gh --version`, `node --version`, `pnpm --version`, `uv --version`, `entire --version`. Draai ze apart, zodat één ontbrekend gereedschap de rest niet blokkeert.
 2. Toon een tabel met per gereedschap: gevonden of ontbreekt, en de versie.
 3. Staat de huidige map in een git-repo (`git rev-parse --is-inside-work-tree`) en is `entire` gevonden? Draai dan `entire status` en meld of Entire hier "Enabled" is met `cedanl/entire-checkpoints` als checkpoint-remote. Is het niet aan, verwijs dan naar `/ceda-os:init` (nieuw project) of de guide https://cedanl.github.io/.github/guides/entire-cli/ (bestaande repo). Zet het zelf niet aan.
-4. Verwijs bij ontbrekende gereedschappen naar de Quickstart op https://asewnandan.github.io/ceda-os/ en stop daar.
+4. Staat de huidige map in een git-repo, meld dan het niveau en het type uit `.ceda-os.json` (als dat bestaat) en welke plugins met `@ceda-skills` aan staan in `.claude/settings.json`. Staat er geen, verwijs dan naar `/ceda-os:team-skills`. Zet zelf niets aan.
+5. Verwijs bij ontbrekende gereedschappen naar de Quickstart op https://asewnandan.github.io/ceda-os/ en stop daar.
 
 Controleer ook niet of `gh` is ingelogd: dat gaat via `gh auth login` en blijft handmatig.
